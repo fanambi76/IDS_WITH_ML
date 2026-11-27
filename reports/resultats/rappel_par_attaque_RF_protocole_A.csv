@@ -1,0 +1,15 @@
+Label,rappel
+Infiltration,0.545
+Web Attack - Sql Injection,0.833
+Bot,0.961
+Web Attack - XSS,0.99
+Web Attack - Brute Force,0.998
+PortScan,0.999
+DoS GoldenEye,0.999
+DoS slowloris,0.999
+DoS Hulk,1.0
+DDoS,1.0
+DoS Slowhttptest,1.0
+FTP-Patator,1.0
+Heartbleed,1.0
+SSH-Patator,1.0

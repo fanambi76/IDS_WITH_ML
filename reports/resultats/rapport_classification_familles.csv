@@ -1,0 +1,10 @@
+,precision,recall,f1-score,support
+Botnet,1.0,0.997,0.998,584.0
+BruteForce,1.0,0.999,1.0,2745.0
+DoS/DDoS,1.0,1.0,1.0,96532.0
+Infiltration,1.0,0.727,0.842,11.0
+PortScan,1.0,0.999,1.0,27208.0
+WebAttack,0.988,0.989,0.988,643.0
+accuracy,1.0,1.0,1.0,1.0
+macro avg,0.998,0.952,0.971,127723.0
+weighted avg,1.0,1.0,1.0,127723.0

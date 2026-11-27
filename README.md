@@ -25,10 +25,12 @@ ids-ml-projet/
 ├── notebooks/                à exécuter dans l'ordre
 │   ├── 01_nsl_kdd_demarrage.ipynb
 │   ├── 02_cicids2017_chargement_nettoyage.ipynb
-│   └── 03_cicids2017_modelisation.ipynb
+│   ├── 03_cicids2017_modelisation.ipynb
+│   └── 04_baseline_regles.ipynb
 │
 ├── models/                   produits par le notebook 03
-│   ├── ids_model.joblib           détection normal / attaque
+│   ├── ids_model.joblib           détection normal / attaque (Random Forest, entraîné sur tous les jours)
+│   ├── ids_model_lr.joblib        même détection, régression logistique (à comparer dans l'app)
 │   └── ids_family_model.joblib    famille d'attaque probable
 │
 ├── app/                      démo Streamlit
@@ -50,20 +52,23 @@ ids-ml-projet/
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt jupyter
 jupyter lab                        # ouvre les notebooks dans l'ordre 01, 02, 03
 ```
 
 1. **Notebook 01** : télécharge NSL-KDD tout seul (connexion nécessaire la première fois).
 2. **Notebook 02** : télécharge d'abord `MachineLearningCSV.zip` sur
    https://www.unb.ca/cic/datasets/ids-2017.html et décompresse-le dans `data/raw/MachineLearningCVE/`.
-3. **Notebook 03** : crée les modèles dans `models/`.
-4. **Démo** (depuis la racine du projet) :
+3. **Notebook 03** : évalue les modèles (protocoles A et B), exporte figures et tableaux dans `reports/`, puis crée les modèles de la démo dans `models/`.
+4. **Notebook 04** : compare le ML à une détection par règles (règles expertes et arbres peu profonds), avec les mêmes découpages que le 03. À lancer après le 03.
+5. **Démo** (depuis la racine du projet) :
    ```bash
    python app/make_demo_csv.py
    streamlit run app/app.py
    ```
-   Puis charge `data/demo/demo_trafic.csv` dans l'application.
+   Puis charge `data/demo/demo_trafic.csv` dans l'application. Pour comparer, téléverse `models/ids_model_lr.joblib` dans la barre latérale.
+
+   Le modèle de la démo a vu tous les jours : ses scores sur ces données sont optimistes (voir notebook 03, section 10).
 
 ## Règles du projet
 

@@ -1,0 +1,311 @@
+[cellule 4]
+A : train=1,748,654  test=749,424 | B : train=1,882,691  test=615,387
+Attaques du test B : {'DDoS': 128014, 'PortScan': 90694, 'Bot': 1948}
+
+[cellule 8]
+Colonne utilisée comme compteur SYN : Fwd PSH Flags
+
+[cellule 10]
+                        flux_declenches  dont_attaques  precision  \
+regle                                                               
+R1 balayage de ports                259            117     0.4517   
+R2 force brute FTP/SSH            12697           9135     0.7195   
+R3 rafale HTTP                     8220           7772     0.9455   
+R4 DoS lent                       42953           9829     0.2288   
+
+                        taux_fausses_alertes  
+regle                                         
+R1 balayage de ports                  0.0001  
+R2 force brute FTP/SSH                0.0021  
+R3 rafale HTTP                        0.0003  
+R4 DoS lent                           0.0197  
+[cellule 11]
+                            total_flux  R1 balayage de ports  \
+BENIGN                         1677606                   142   
+DoS GoldenEye                    10286                     0   
+DoS Hulk                        172846                     0   
+DoS Slowhttptest                  5228                     0   
+DoS slowloris                     5385                   117   
+FTP-Patator                       5931                     0   
+Heartbleed                          11                     0   
+Infiltration                        36                     0   
+SSH-Patator                       3219                     0   
+Web Attack - Brute Force          1470                     0   
+Web Attack - Sql Injection          21                     0   
+Web Attack - XSS                   652                     0   
+
+                            R2 force brute FTP/SSH  R3 rafale HTTP  \
+BENIGN                                        3562             448   
+DoS GoldenEye                                    0               0   
+DoS Hulk                                         0            7762   
+DoS Slowhttptest                                 0               0   
+DoS slowloris                                    0              10   
+FTP-Patator                                   5930               0   
+Heartbleed                                       0               0   
+Infiltration                                     0               0   
+SSH-Patator                                   3205               0   
+Web Attack - Brute Force                         0               0   
+Web Attack - Sql Injection                       0               0   
+Web Attack - XSS                                 0               0   
+
+                            R4 DoS lent  
+BENIGN                            33124  
+DoS GoldenEye                      1918  
+DoS Hulk                            831  
+DoS Slowhttptest                   3898  
+DoS slowloris                      3182  
+FTP-Patator                           0  
+Heartbleed                            0  
+Infiltration                          0  
+SSH-Patator                           0  
+Web Attack - Brute Force              0  
+Web Attack - Sql Injection            0  
+Web Attack - XSS                      0  
+[cellule 13]
+Validation B (jeudi) : 2,179 flux d'attaque, 4 types
+
+[cellule 13]
+Profondeurs choisies par validation : {'A : aléatoire': 8, 'B : par jour': 4}
+
+[cellule 13]
+protocole   A : aléatoire  B : par jour
+profondeur                             
+1                   0.723         0.005
+2                   0.680         0.063
+3                   0.850         0.102
+4                   0.932         0.175
+5                   0.960         0.019
+6                   0.975         0.008
+8                   0.987         0.036
+[cellule 15]
+                              f1                     rappel               \
+protocole          A : aléatoire B : par jour A : aléatoire B : par jour   
+modele                                                                     
+Arbre profondeur 1         0.723        0.535         0.569        0.367   
+Arbre profondeur 2         0.680        0.497         0.958        0.429   
+Arbre profondeur 3         0.850        0.539         0.947        0.430   
+Arbre profondeur 4         0.928        0.564         0.939        0.424   
+Arbre profondeur 5         0.959        0.712         0.979        0.583   
+Arbre profondeur 6         0.976        0.678         0.980        0.527   
+Arbre profondeur 8         0.987        0.680         0.988        0.525   
+
+                       precision               
+protocole          A : aléatoire B : par jour  
+modele                                         
+Arbre profondeur 1         0.988        0.990  
+Arbre profondeur 2         0.527        0.591  
+Arbre profondeur 3         0.771        0.721  
+Arbre profondeur 4         0.918        0.840  
+Arbre profondeur 5         0.939        0.913  
+Arbre profondeur 6         0.971        0.949  
+Arbre profondeur 8         0.986        0.967  
+[cellule 18]
+|--- Bwd Packet Length Std <= 1302.35
+|   |--- Fwd IAT Min <= 190.50
+|   |   |--- Destination Port <= 22.50
+|   |   |   |--- class: 1
+|   |   |--- Destination Port >  22.50
+|   |   |   |--- class: 0
+|   |--- Fwd IAT Min >  190.50
+|   |   |--- Destination Port <= 101.50
+|   |   |   |--- class: 1
+|   |   |--- Destination Port >  101.50
+|   |   |   |--- class: 0
+|--- Bwd Packet Length Std >  1302.35
+|   |--- Destination Port <= 261.50
+|   |   |--- Total Length of Bwd Packets <= 13253.50
+|   |   |   |--- class: 1
+|   |   |--- Total Length of Bwd Packets >  13253.50
+|   |   |   |--- class: 0
+|   |--- Destination Port >  261.50
+|   |   |--- Max Packet Length <= 12308.00
+|   |   |   |--- class: 0
+|   |   |--- Max Packet Length >  12308.00
+|   |   |   |--- class: 1
+
+
+[cellule 20]
+                                                         precision  rappel  \
+protocole     modele                                                         
+A : aléatoire Règles expertes (R1-R4)                       0.3754  0.0648   
+                seule : R1 balayage de ports                0.3974  0.0002   
+                seule : R2 force brute FTP/SSH              0.6820  0.0226   
+                seule : R3 rafale HTTP                      0.9050  0.0186   
+                seule : R4 DoS lent                         0.1978  0.0234   
+              Arbre profondeur 3 (lisible)                  0.7708  0.9472   
+              Arbre (profondeur choisie par validation)     0.9860  0.9877   
+B : par jour  Règles expertes (R1-R4)                       0.0812  0.0037   
+                seule : R1 balayage de ports                0.0000  0.0000   
+                seule : R2 force brute FTP/SSH              0.2991  0.0022   
+                seule : R3 rafale HTTP                      0.3752  0.0012   
+                seule : R4 DoS lent                         0.0079  0.0003   
+              Arbre profondeur 3 (lisible)                  0.7208  0.4300   
+              Arbre (profondeur choisie par validation)     0.8402  0.4241   
+
+                                                             f1  \
+protocole     modele                                              
+A : aléatoire Règles expertes (R1-R4)                    0.1105   
+                seule : R1 balayage de ports             0.0005   
+                seule : R2 force brute FTP/SSH           0.0437   
+                seule : R3 rafale HTTP                   0.0364   
+                seule : R4 DoS lent                      0.0419   
+              Arbre profondeur 3 (lisible)               0.8499   
+              Arbre (profondeur choisie par validation)  0.9869   
+B : par jour  Règles expertes (R1-R4)                    0.0071   
+                seule : R1 balayage de ports             0.0000   
+                seule : R2 force brute FTP/SSH           0.0044   
+                seule : R3 rafale HTTP                   0.0025   
+                seule : R4 DoS lent                      0.0005   
+              Arbre profondeur 3 (lisible)               0.5386   
+              Arbre (profondeur choisie par validation)  0.5637   
+
+                                                         faux_positifs  \
+protocole     modele                                                     
+A : aléatoire Règles expertes (R1-R4)                            13773   
+                seule : R1 balayage de ports                        47   
+                seule : R2 force brute FTP/SSH                    1345   
+                seule : R3 rafale HTTP                             249   
+                seule : R4 DoS lent                              12133   
+              Arbre profondeur 3 (lisible)                       35985   
+              Arbre (profondeur choisie par validation)           1795   
+B : par jour  Règles expertes (R1-R4)                             9271   
+                seule : R1 balayage de ports                        10   
+                seule : R2 force brute FTP/SSH                    1139   
+                seule : R3 rafale HTTP                             453   
+                seule : R4 DoS lent                               7669   
+              Arbre profondeur 3 (lisible)                       36751   
+              Arbre (profondeur choisie par validation)          17795   
+
+                                                         faux_negatifs  \
+protocole     modele                                                     
+A : aléatoire Règles expertes (R1-R4)                           119444   
+                seule : R1 balayage de ports                    127691   
+                seule : R2 force brute FTP/SSH                  124838   
+                seule : R3 rafale HTTP                          125350   
+                seule : R4 DoS lent                             124731   
+              Arbre profondeur 3 (lisible)                        6738   
+              Arbre (profondeur choisie par validation)           1567   
+B : par jour  Règles expertes (R1-R4)                           219837   
+                seule : R1 balayage de ports                    220656   
+                seule : R2 force brute FTP/SSH                  220170   
+                seule : R3 rafale HTTP                          220384   
+                seule : R4 DoS lent                             220595   
+              Arbre profondeur 3 (lisible)                      125784   
+              Arbre (profondeur choisie par validation)         127066   
+
+                                                         taux_FP  \
+protocole     modele                                               
+A : aléatoire Règles expertes (R1-R4)                     0.0222   
+                seule : R1 balayage de ports              0.0001   
+                seule : R2 force brute FTP/SSH            0.0022   
+                seule : R3 rafale HTTP                    0.0004   
+                seule : R4 DoS lent                       0.0195   
+              Arbre profondeur 3 (lisible)                0.0579   
+              Arbre (profondeur choisie par validation)   0.0029   
+B : par jour  Règles expertes (R1-R4)                     0.0235   
+                seule : R1 balayage de ports              0.0000   
+                seule : R2 force brute FTP/SSH            0.0029   
+                seule : R3 rafale HTTP                    0.0011   
+                seule : R4 DoS lent                       0.0194   
+              Arbre profondeur 3 (lisible)                0.0931   
+              Arbre (profondeur choisie par validation)   0.0451   
+
+                                                         rappel_FPR_1pct  \
+protocole     modele                                                       
+A : aléatoire Règles expertes (R1-R4)                                NaN   
+                seule : R1 balayage de ports                         NaN   
+                seule : R2 force brute FTP/SSH                       NaN   
+                seule : R3 rafale HTTP                               NaN   
+                seule : R4 DoS lent                                  NaN   
+              Arbre profondeur 3 (lisible)                        0.6356   
+              Arbre (profondeur choisie par validation)           0.9888   
+B : par jour  Règles expertes (R1-R4)                                NaN   
+                seule : R1 balayage de ports                         NaN   
+                seule : R2 force brute FTP/SSH                       NaN   
+                seule : R3 rafale HTTP                               NaN   
+                seule : R4 DoS lent                                  NaN   
+              Arbre profondeur 3 (lisible)                        0.3744   
+              Arbre (profondeur choisie par validation)           0.3795   
+
+                                                         rappel_FPR_0_1pct  
+protocole     modele                                                        
+A : aléatoire Règles expertes (R1-R4)                                  NaN  
+                seule : R1 balayage de ports                           NaN  
+                seule : R2 force brute FTP/SSH                         NaN  
+                seule : R3 rafale HTTP                                 NaN  
+                seule : R4 DoS lent                                    NaN  
+              Arbre profondeur 3 (lisible)                          0.5759  
+              Arbre (profondeur choisie par validation)             0.9531  
+B : par jour  Règles expertes (R1-R4)                                  NaN  
+                seule : R1 balayage de ports                           NaN  
+                seule : R2 force brute FTP/SSH                         NaN  
+                seule : R3 rafale HTTP                                 NaN  
+                seule : R4 DoS lent                                    NaN  
+              Arbre profondeur 3 (lisible)                          0.3676  
+              Arbre (profondeur choisie par validation)             0.3680  
+[cellule 22]
+                                                     f1               \
+protocole                                 A : aléatoire B : par jour   
+modele                                                                 
+Arbre (profondeur choisie par validation)         0.987        0.564   
+Arbre de décision                                 0.995        0.685   
+Arbre profondeur 3 (lisible)                      0.850        0.539   
+Isolation Forest                                  0.511        0.167   
+Random Forest                                     0.996        0.540   
+Règles expertes (R1-R4)                           0.111        0.007   
+Régression logistique                             0.836        0.721   
+
+                                                 rappel               \
+protocole                                 A : aléatoire B : par jour   
+modele                                                                 
+Arbre (profondeur choisie par validation)         0.988        0.424   
+Arbre de décision                                 0.999        0.531   
+Arbre profondeur 3 (lisible)                      0.947        0.430   
+Isolation Forest                                  0.375        0.098   
+Random Forest                                     0.999        0.371   
+Règles expertes (R1-R4)                           0.065        0.004   
+Régression logistique                             0.973        0.601   
+
+                                              precision               \
+protocole                                 A : aléatoire B : par jour   
+modele                                                                 
+Arbre (profondeur choisie par validation)         0.986        0.840   
+Arbre de décision                                 0.990        0.965   
+Arbre profondeur 3 (lisible)                      0.771        0.721   
+Isolation Forest                                  0.799        0.571   
+Random Forest                                     0.992        0.994   
+Règles expertes (R1-R4)                           0.375        0.081   
+Régression logistique                             0.732        0.901   
+
+                                                taux_FP               \
+protocole                                 A : aléatoire B : par jour   
+modele                                                                 
+Arbre (profondeur choisie par validation)         0.003        0.045   
+Arbre de décision                                 0.002        0.011   
+Arbre profondeur 3 (lisible)                      0.058        0.093   
+Isolation Forest                                  0.019        0.041   
+Random Forest                                     0.002        0.001   
+Règles expertes (R1-R4)                           0.022        0.023   
+Régression logistique                             0.073        0.037   
+
+                                          rappel_FPR_1pct               
+protocole                                   A : aléatoire B : par jour  
+modele                                                                  
+Arbre (profondeur choisie par validation)           0.989        0.379  
+Arbre de décision                                   1.000        0.489  
+Arbre profondeur 3 (lisible)                        0.636        0.374  
+Isolation Forest                                    0.091        0.000  
+Random Forest                                       1.000        0.426  
+Règles expertes (R1-R4)                               NaN          NaN  
+Régression logistique                               0.626        0.501  
+[cellule 27]
+Protocole A : rappel par FAMILLE
+
+[cellule 27]
+Protocole B : rappel par FAMILLE
+
+[cellule 28]
+Protocole A : rappel par TYPE d'attaque
+
+[cellule 28]
+Protocole B : rappel par TYPE d'attaque

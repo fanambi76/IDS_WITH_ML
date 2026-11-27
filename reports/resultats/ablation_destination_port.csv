@@ -1,0 +1,5 @@
+protocole,variante,precision,rappel,f1
+A : aléatoire,avec port,0.993,0.999,0.996
+A : aléatoire,sans port,0.987,0.999,0.993
+B : par jour,avec port,0.994,0.371,0.54
+B : par jour,sans port,0.991,0.37,0.539

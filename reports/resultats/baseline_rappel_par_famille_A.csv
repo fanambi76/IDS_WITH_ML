@@ -1,0 +1,7 @@
+family,Règles expertes,Arbre (prof. 8),Random Forest (notebook 03)
+Botnet,0.0,0.233,0.961
+BruteForce,0.999,0.995,1.0
+DoS/DDoS,0.055,0.99,1.0
+Infiltration,0.0,0.0,0.545
+PortScan,0.007,0.999,0.999
+WebAttack,0.0,0.862,0.994

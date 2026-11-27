@@ -121,7 +121,7 @@ try:
 except Exception as e:
     st.sidebar.warning(f"Modèle de famille inutilisable : {e}")
 feats = bundle["features"]
-model_name = type(bundle["model"]).__name__ if "model" in bundle else "IsolationForest"
+model_name = bundle.get("name") or (type(bundle["model"]).__name__ if "model" in bundle else "IsolationForest")
 st.sidebar.success(f"Modèle chargé : {model_name}\n\n{len(feats)} caractéristiques")
 if fbundle is None:
     st.sidebar.info("Pas de modèle de famille : seuls les verdicts normal/suspect sont affichés.")
@@ -217,6 +217,9 @@ with tab3:
         lab = res["Label"].map(clean_label)
         y_true = (lab != "BENIGN").astype(int).to_numpy()
         tn, fp, fn, tp = confusion_matrix(y_true, pred, labels=[0, 1]).ravel()
+        st.warning("Si ce fichier est tiré des données d'entraînement du modèle (modèle final entraîné sur tous "
+                   "les jours), ces scores sont **optimistes** : ils illustrent la démo, pas la performance réelle. "
+                   "Les résultats du mémoire viennent des protocoles A et B du notebook 03.")
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Précision", f"{precision_score(y_true, pred, zero_division=0):.3f}")
         m2.metric("Rappel", f"{recall_score(y_true, pred, zero_division=0):.3f}")
